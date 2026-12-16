@@ -79,7 +79,7 @@ $("nav").innerHTML+=`<a href="#${f.id}">${f.i} ${f.n}</a>`;
 $("fns").innerHTML+=`<section id="${f.id}"><h2>${f.i} ${f.n}</h2><p>${esc(f.d)}</p>
 <div class="fx"><code>${esc(f.s)}</code></div>
 <ul>${f.a.map(a=>`<li><b>${a[0]}</b>: ${esc(a[1])}</li>`).join("")}</ul>
-<figure><img src="img/excel/${f.g}.png" alt="A ${f.n} függvény Függvényargumentumok párbeszédablaka" loading="lazy"><figcaption>A Függvényargumentumok ablak az Excelben</figcaption></figure>
+<figure><img src="../img/excel/${f.g}.png" alt="A ${f.n} függvény Függvényargumentumok párbeszédablaka" loading="lazy"><figcaption>A Függvényargumentumok ablak az Excelben</figcaption></figure>
 <div class="cols"><div><table><tr><th></th><th>A: Név</th><th>B: Osztály</th><th>C: Forgalom (eFt)</th></tr>
 ${rows.map((r,i)=>`<tr><th>${i+2}</th>${r.map((v,c)=>`<td class="${f.h(r,c)?"hit":""}">${v}</td>`).join("")}</tr>`).join("")}</table></div>
 <div><b>Példa</b><div class="fx"><code>${esc(f.x)}</code></div><p>Eredmény: <b>${f.r}</b></p><p class="work">💼 <b>Munkahelyi helyzet:</b> ${f.w}</p></div></div></section>`;
