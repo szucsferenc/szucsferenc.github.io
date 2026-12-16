@@ -31,6 +31,7 @@ button{font:inherit;background:var(--green);color:var(--on);border:0;border-radi
 fieldset{border:1px solid var(--line);border-radius:6px;margin:0 0 12px;min-width:0}
 label{display:block;padding:4px 6px;border-radius:4px;cursor:pointer}
 label.ok{background:var(--ok)}label.no{background:var(--no)}
+figure{margin:14px 0}figure img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:.85rem;opacity:.8}
 #res{font-weight:700;margin-top:12px}
 </style>
 </head>
@@ -56,7 +57,7 @@ label.ok{background:var(--ok)}label.no{background:var(--no)}
 <div id="fns"></div>
 <section id="teszt">
 <h2>✅ Ellenőrző teszt</h2>
-<p>5 véletlenszerű kérdés. Legalább 4 jó válasz a cél.</p>
+<p>5 véletlenszerű kérdés a 25 kérdéses bankból. Legalább 4 jó válasz a cél.</p>
 <div id="quiz"></div>
 <button id="check">Kiértékelés</button><button id="new">Új kérdéssor</button>
 <div id="res" role="status"></div>
@@ -66,11 +67,11 @@ label.ok{background:var(--ok)}label.no{background:var(--no)}
 const rows=[["Anna","Értékesítés",520],["Béla","IT",""],["Csilla","Értékesítés",310],["Dénes","HR","n.a."],["Edit","Értékesítés",780],["Feri","IT",450]];
 const num=v=>typeof v==="number";
 const F=[
-{id:"darab",i:"🔢",n:"DARAB",d:"Megszámolja, hány cella tartalmaz számot (a dátum is számnak számít). A tartományban lévő szöveget, logikai értéket és üres cellát kihagyja.",s:"=DARAB(érték1; [érték2]; …)",a:[["érték1","Kötelező. Az első cella, tartomány vagy érték, amelyben a számokat számoljuk."],["érték2; …","Nem kötelező. További tartományok vagy értékek (összesen legfeljebb 255)."]],x:"=DARAB(C2:C7)",r:4,h:(r,c)=>c==2&&num(r[2]),w:"Havi jelentés: hány értékesítő adott le számszerű forgalmi adatot? Az „n.a.” bejegyzés nem számít bele."},
-{id:"darab2",i:"📝",n:"DARAB2",d:"Minden nem üres cellát megszámol: számot, szöveget, logikai értéket, hibaértéket, sőt a képlet által adott üres szöveget (\"\") is.",s:"=DARAB2(érték1; [érték2]; …)",a:[["érték1","Kötelező. Az első vizsgált cella vagy tartomány."],["érték2; …","Nem kötelező. További tartományok vagy értékek."]],x:"=DARAB2(C2:C7)",r:5,h:(r,c)=>c==2&&r[2]!=="",w:"Jelenléti ív vagy jelentkezési lista: hányan írtak be bármit a saját sorukba?"},
-{id:"ures",i:"⬜",n:"DARABÜRES",d:"Megszámolja az üres cellákat egy tartományban. A \"\" eredményű képlet is üresnek számít, a 0 viszont nem.",s:"=DARABÜRES(tartomány)",a:[["tartomány","Kötelező. Az a cellatartomány, amelyben az üres cellákat keressük."]],x:"=DARABÜRES(C2:C7)",r:1,h:(r,c)=>c==2&&r[2]==="",w:"Határidő előtti ellenőrzés: hány adat hiányzik még a táblázatból, hány kollégát kell megkeresni?"},
-{id:"teli",i:"🎯",n:"DARABTELI / DARABHA",d:"Azokat a cellákat számolja meg, amelyek egy feltételnek megfelelnek. A verziótól függően DARABTELI vagy DARABHA néven találod. A kis- és nagybetűt nem különbözteti meg.",s:"=DARABTELI(tartomány; kritérium)",a:[["tartomány","Kötelező. A vizsgált cellák."],["kritérium","Kötelező. A feltétel: pl. 100, \"IT\", \">400\", \"A*\" (A-val kezdődő), \"?\" (egy tetszőleges karakter), vagy \">\"&E1 (cellahivatkozással)."]],x:"=DARABTELI(B2:B7; \"Értékesítés\")",r:3,h:(r,c)=>c==1&&r[1]=="Értékesítés",w:"HR-kimutatás: hány fő dolgozik az egyes osztályokon? Ügyfélszolgálaton: hány „nyitott” állapotú hibajegy van?"},
-{id:"tobb",i:"🧩",n:"DARABHATÖBB",d:"Azokat az eseteket számolja meg, ahol az összes feltétel egyszerre teljesül (ÉS kapcsolat).",s:"=DARABHATÖBB(kritériumtartomány1; kritérium1; [kritériumtartomány2; kritérium2]; …)",a:[["kritériumtartomány1","Kötelező. Az első vizsgált tartomány."],["kritérium1","Kötelező. Az első tartományra vonatkozó feltétel."],["kritériumtartomány2; kritérium2; …","Nem kötelező. További párok (legfeljebb 127). Minden tartomány azonos méretű legyen."]],x:"=DARABHATÖBB(B2:B7; \"Értékesítés\"; C2:C7; \">400\")",r:2,h:(r,c)=>c>0&&r[1]=="Értékesítés"&&num(r[2])&&r[2]>400,w:"Bónusz-előkészítés: hány értékesítő ért el 400 ezer Ft-nál nagyobb forgalmat?"}];
+{id:"darab",g:"darab",i:"🔢",n:"DARAB",d:"Megszámolja, hány cella tartalmaz számot (a dátum is számnak számít). A tartományban lévő szöveget, logikai értéket és üres cellát kihagyja.",s:"=DARAB(érték1; [érték2]; …)",a:[["érték1","Kötelező. Az első cella, tartomány vagy érték, amelyben a számokat számoljuk."],["érték2; …","Nem kötelező. További tartományok vagy értékek (összesen legfeljebb 255)."]],x:"=DARAB(C2:C7)",r:4,h:(r,c)=>c==2&&num(r[2]),w:"Havi jelentés: hány értékesítő adott le számszerű forgalmi adatot? Az „n.a.” bejegyzés nem számít bele."},
+{id:"darab2",g:"darab2",i:"📝",n:"DARAB2",d:"Minden nem üres cellát megszámol: számot, szöveget, logikai értéket, hibaértéket, sőt a képlet által adott üres szöveget (\"\") is.",s:"=DARAB2(érték1; [érték2]; …)",a:[["érték1","Kötelező. Az első vizsgált cella vagy tartomány."],["érték2; …","Nem kötelező. További tartományok vagy értékek."]],x:"=DARAB2(C2:C7)",r:5,h:(r,c)=>c==2&&r[2]!=="",w:"Jelenléti ív vagy jelentkezési lista: hányan írtak be bármit a saját sorukba?"},
+{id:"ures",g:"darabures",i:"⬜",n:"DARABÜRES",d:"Megszámolja az üres cellákat egy tartományban. A \"\" eredményű képlet is üresnek számít, a 0 viszont nem.",s:"=DARABÜRES(tartomány)",a:[["tartomány","Kötelező. Az a cellatartomány, amelyben az üres cellákat keressük."]],x:"=DARABÜRES(C2:C7)",r:1,h:(r,c)=>c==2&&r[2]==="",w:"Határidő előtti ellenőrzés: hány adat hiányzik még a táblázatból, hány kollégát kell megkeresni?"},
+{id:"teli",g:"darabha",i:"🎯",n:"DARABTELI / DARABHA",d:"Azokat a cellákat számolja meg, amelyek egy feltételnek megfelelnek. A verziótól függően DARABTELI vagy DARABHA néven találod. A kis- és nagybetűt nem különbözteti meg.",s:"=DARABTELI(tartomány; kritérium)",a:[["tartomány","Kötelező. A vizsgált cellák."],["kritérium","Kötelező. A feltétel: pl. 100, \"IT\", \">400\", \"A*\" (A-val kezdődő), \"?\" (egy tetszőleges karakter), vagy \">\"&E1 (cellahivatkozással)."]],x:"=DARABTELI(B2:B7; \"Értékesítés\")",r:3,h:(r,c)=>c==1&&r[1]=="Értékesítés",w:"HR-kimutatás: hány fő dolgozik az egyes osztályokon? Ügyfélszolgálaton: hány „nyitott” állapotú hibajegy van?"},
+{id:"tobb",g:"darabhatobb",i:"🧩",n:"DARABHATÖBB",d:"Azokat az eseteket számolja meg, ahol az összes feltétel egyszerre teljesül (ÉS kapcsolat).",s:"=DARABHATÖBB(kritériumtartomány1; kritérium1; [kritériumtartomány2; kritérium2]; …)",a:[["kritériumtartomány1","Kötelező. Az első vizsgált tartomány."],["kritérium1","Kötelező. Az első tartományra vonatkozó feltétel."],["kritériumtartomány2; kritérium2; …","Nem kötelező. További párok (legfeljebb 127). Minden tartomány azonos méretű legyen."]],x:"=DARABHATÖBB(B2:B7; \"Értékesítés\"; C2:C7; \">400\")",r:2,h:(r,c)=>c>0&&r[1]=="Értékesítés"&&num(r[2])&&r[2]>400,w:"Bónusz-előkészítés: hány értékesítő ért el 400 ezer Ft-nál nagyobb forgalmat?"}];
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const $=id=>document.getElementById(id);
 F.forEach(f=>{
@@ -78,6 +79,7 @@ $("nav").innerHTML+=`<a href="#${f.id}">${f.i} ${f.n}</a>`;
 $("fns").innerHTML+=`<section id="${f.id}"><h2>${f.i} ${f.n}</h2><p>${esc(f.d)}</p>
 <div class="fx"><code>${esc(f.s)}</code></div>
 <ul>${f.a.map(a=>`<li><b>${a[0]}</b>: ${esc(a[1])}</li>`).join("")}</ul>
+<figure><img src="img/excel/${f.g}.png" alt="A ${f.n} függvény Függvényargumentumok párbeszédablaka" loading="lazy"><figcaption>A Függvényargumentumok ablak az Excelben</figcaption></figure>
 <div class="cols"><div><table><tr><th></th><th>A: Név</th><th>B: Osztály</th><th>C: Forgalom (eFt)</th></tr>
 ${rows.map((r,i)=>`<tr><th>${i+2}</th>${r.map((v,c)=>`<td class="${f.h(r,c)?"hit":""}">${v}</td>`).join("")}</tr>`).join("")}</table></div>
 <div><b>Példa</b><div class="fx"><code>${esc(f.x)}</code></div><p>Eredmény: <b>${f.r}</b></p><p class="work">💼 <b>Munkahelyi helyzet:</b> ${f.w}</p></div></div></section>`;
